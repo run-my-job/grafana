@@ -1,25 +1,12 @@
 name: Verify Storybook
 
-on:
-  pull_request:
-    paths:
-      - 'packages/grafana-ui/**'
-      - '!docs/**'
-      - '!*.md'
-  push:
-    branches:
-      - main
-    paths:
-      - 'packages/grafana-ui/**'
-      - '!docs/**'
-      - '!*.md'
-
+on: push
 permissions: {}
 
 jobs:
   verify-storybook:
     name: Verify Storybook
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
 

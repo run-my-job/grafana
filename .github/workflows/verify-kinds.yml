@@ -2,13 +2,13 @@ name: "verify-kinds"
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths:
       - '**/*.cue'
 
 jobs:
   main:
-    runs-on: "ubuntu-latest"
+    runs-on: "puzl-ubuntu-latest"
     steps:
       - name: "Checkout Grafana repo"
         uses: "actions/checkout@v4"

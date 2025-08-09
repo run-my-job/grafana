@@ -1,6 +1,6 @@
 name: Migrate open PRs
 # Migrate open PRs from a superseded release branch to the current release branch and notify authors
-on: 
+on:
   workflow_call:
     inputs:
       from:
@@ -12,7 +12,8 @@ on:
         required: true
         type: string
       ownerRepo:
-        description: Owner/repo of the repository where the branch is created (e.g. 'grafana/grafana')
+        description: Owner/repo of the repository where the branch is created 
+          (e.g. 'grafana/grafana')
         required: true
         type: string
   workflow_dispatch:
@@ -26,7 +27,8 @@ on:
         required: true
         type: string
       ownerRepo:
-        description: Owner/repo of the repository where the branch is created (e.g. 'grafana/grafana')
+        description: Owner/repo of the repository where the branch is created 
+          (e.g. 'grafana/grafana')
         required: true
         type: string
 
@@ -36,7 +38,7 @@ permissions:
 
 jobs:
   main:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Get vault secrets"
         id: vault-secrets

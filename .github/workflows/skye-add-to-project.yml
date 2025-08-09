@@ -26,7 +26,7 @@ concurrency:
 jobs:
   main:
     if: github.repository == 'grafana/grafana'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Get vault secrets"
         id: vault-secrets
@@ -52,7 +52,8 @@ jobs:
       - name: Check if user is allowed
         id: check_user
         env:
-          USER_IS_ALLOWED: ${{ contains(fromJSON(env.ALLOWED_USERS), github.event.sender.login) }}
+          USER_IS_ALLOWED: ${{ contains(fromJSON(env.ALLOWED_USERS), 
+            github.event.sender.login) }}
         run: |
           echo "user_allowed=${USER_IS_ALLOWED}" >> "$GITHUB_OUTPUT"
 

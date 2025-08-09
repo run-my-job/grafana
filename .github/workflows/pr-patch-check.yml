@@ -36,7 +36,7 @@ jobs:
       SENDER: ${{ inputs.sender_login }}
       SHA: ${{ inputs.sha }}
       PR_COMMIT_SHA: ${{ inputs.pr_commit_sha }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Get vault secrets"
         id: vault-secrets

@@ -1,7 +1,9 @@
-name: When an issue changes and it's part of the dashboards project, add the dashboards squad label
+name: When an issue changes and it's part of the dashboards project, add the 
+  dashboards squad label
 on:
   issues:
-    types: [opened, closed, edited, reopened, assigned, unassigned, labeled, unlabeled]
+    types: [opened, closed, edited, reopened, assigned, unassigned, labeled, 
+          unlabeled]
 
 permissions:
   contents: read
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   main:
     if: github.repository == 'grafana/grafana'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Get vault secrets"
         id: vault-secrets
@@ -31,7 +33,8 @@ jobs:
 
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
+        uses: 
+          actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5     # v2.0.2
         with:
           app-id: ${{ env.GITHUB_APP_ID }}
           private-key: ${{ env.GITHUB_APP_PRIVATE_KEY }}

@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   config:
-    runs-on: "ubuntu-latest"
+    runs-on: "puzl-ubuntu-latest"
     outputs:
       has-secrets: ${{ steps.check.outputs.has-secrets }}
     steps:
@@ -31,7 +31,7 @@ jobs:
   main:
     needs: config
     if: needs.config.outputs.has-secrets
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
       id-token: write
@@ -47,7 +47,8 @@ jobs:
 
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
+        uses: 
+          actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5     # v2.0.2
         with:
           app-id: ${{ env.GITHUB_APP_ID }}
           private-key: ${{ env.GITHUB_APP_PRIVATE_KEY }}

@@ -11,8 +11,9 @@ permissions: {}
 jobs:
   label-if-external:
     name: Add 'pr/external' label if the PR is external
-    if: github.event.pull_request.author_association != 'MEMBER' && github.event.pull_request.author_association != 'OWNER'
-    runs-on: ubuntu-latest
+    if: github.event.pull_request.author_association != 'MEMBER' && 
+      github.event.pull_request.author_association != 'OWNER'
+    runs-on: puzl-ubuntu-latest
     permissions:
       pull-requests: write # to write the label
 

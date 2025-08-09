@@ -16,10 +16,10 @@ on:
         default: false
   pull_request:
     types:
-    - closed
+      - closed
     branches:
-    - 'main'
-    - 'release-*.*.*'
+      - 'main'
+      - 'release-*.*.*'
 
 permissions:
   contents: write
@@ -28,7 +28,9 @@ permissions:
 
 jobs:
   setup:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && startsWith(github.head_ref, 'release/')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || 
+      (github.event.pull_request.merged == true && startsWith(github.head_ref, 
+      'release/')) }}
     name: Setup and establish latest
     outputs:
       version: ${{ steps.output.outputs.version }}
@@ -42,27 +44,28 @@ jobs:
       DRY_RUN: ${{ inputs.dry_run }}
       LATEST: ${{ inputs.latest && '1' || '0' }}
       VERSION: ${{ inputs.version }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - if: ${{ github.event.pull_request.merged == true && startsWith(github.head_ref, 'release/') }}
-      run: |
-        {
-        echo "VERSION=$(echo "${HEAD_REF}" | sed -e 's/release\/.*\//v/g')"
-        echo "DRY_RUN=${{ contains(github.event.pull_request.labels.*.name, 'release/dry-run') }}"
-        echo "LATEST=${{ contains(github.event.pull_request.labels.*.name, 'release/latest') && '1' || '0' }}"
-        } >> "$GITHUB_ENV"
-    - id: output
-      run: |
-        echo "dry_run: $DRY_RUN"
-        echo "latest: $LATEST"
-        echo "version: $VERSION"
+      - if: ${{ github.event.pull_request.merged == true && 
+          startsWith(github.head_ref, 'release/') }}
+        run: |
+          {
+          echo "VERSION=$(echo "${HEAD_REF}" | sed -e 's/release\/.*\//v/g')"
+          echo "DRY_RUN=${{ contains(github.event.pull_request.labels.*.name, 'release/dry-run') }}"
+          echo "LATEST=${{ contains(github.event.pull_request.labels.*.name, 'release/latest') && '1' || '0' }}"
+          } >> "$GITHUB_ENV"
+      - id: output
+        run: |
+          echo "dry_run: $DRY_RUN"
+          echo "latest: $LATEST"
+          echo "version: $VERSION"
 
-        {
-          echo "release_branch=$(echo "$VERSION" | sed -s 's/^v/release-/g')"
-          echo "dry_run=$DRY_RUN"
-          echo "latest=$LATEST"
-          echo "version=$VERSION"
-        } >> "$GITHUB_OUTPUT"
+          {
+            echo "release_branch=$(echo "$VERSION" | sed -s 's/^v/release-/g')"
+            echo "dry_run=$DRY_RUN"
+            echo "latest=$LATEST"
+            echo "version=$VERSION"
+          } >> "$GITHUB_OUTPUT"
   create_next_release_branch_grafana:
     name: Create next release branch (Grafana)
     needs: setup
@@ -129,11 +132,11 @@ jobs:
       latest: ${{ needs.setup.outputs.latest }}
   post_on_slack:
     needs: setup
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       DRY_RUN: ${{ needs.setup.outputs.dry_run }}
       VERSION: ${{ needs.setup.outputs.version }}
     steps:
-    - run: |
-        echo announce on slack that "$VERSION" has been released
-        echo dry run: "$DRY_RUN"
+      - run: |
+          echo announce on slack that "$VERSION" has been released
+          echo dry run: "$DRY_RUN"

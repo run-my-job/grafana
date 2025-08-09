@@ -9,7 +9,8 @@ on:
         type: string
         required: false
       name:
-        description: (From actinos/download-artifact) Name of the GitHub artifact to upload (Ignored if `pattern` is set)
+        description: (From actinos/download-artifact) Name of the GitHub 
+          artifact to upload (Ignored if `pattern` is set)
         type: string
         required: false
       bucket:
@@ -32,10 +33,11 @@ on:
       service-account:
         type: string
         required: false
-        default: github-prerelease-writer@grafanalabs-workload-identity.iam.gserviceaccount.com
+        default: 
+          github-prerelease-writer@grafanalabs-workload-identity.iam.gserviceaccount.com
 jobs:
   publish:
-    runs-on: github-hosted-ubuntu-x64-small
+    runs-on: puzl-ubuntu-latest
     name: Publish
     permissions:
       id-token: write

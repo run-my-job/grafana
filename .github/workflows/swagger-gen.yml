@@ -1,11 +1,6 @@
 name: Swagger generated code
 
-on:
-  push:
-    branches:
-      - main
-      - release-*
-  pull_request:
+on: push
 
 permissions: {}
 
@@ -16,7 +11,7 @@ concurrency:
 jobs:
   verify:
     name: Verify committed API specs match
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: ${{ github.repository == 'grafana/grafana' }}
     permissions:
       contents: read # clone the repository

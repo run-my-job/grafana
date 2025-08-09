@@ -11,11 +11,13 @@ on:
       previous_version:
         type: string
         required: false
-        description: 'The release version (semver, git tag, branch or commit) to use for comparison'
+        description: 'The release version (semver, git tag, branch or commit) to use
+          for comparison'
       version:
         required: true
         type: string
-        description: The version of Grafana that is being released (without the `v` prefix)`
+        description: The version of Grafana that is being released (without the 
+          `v` prefix)`
       target:
         required: false
         type: string
@@ -46,7 +48,7 @@ permissions:
 
 jobs:
   capture-date:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       release_date: ${{ steps.set_release_date.outputs.release_date }}
     steps:
@@ -87,7 +89,8 @@ jobs:
       latest: ${{ inputs.latest }}
       dry_run: ${{ inputs.dry_run }}
       target: main
-      work_branch: changelog/update-changelog-${{ needs.capture-date.outputs.release_date }}
+      work_branch: changelog/update-changelog-${{ 
+        needs.capture-date.outputs.release_date }}
 
   create-prs:
     permissions:
@@ -95,7 +98,7 @@ jobs:
       id-token: write
       pull-requests: write
     name: Create Release PR
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.repository == 'grafana/grafana'
     env:
       VERSION: ${{ inputs.version }}
@@ -115,7 +118,8 @@ jobs:
           app_id: ${{ vars.DELIVERY_BOT_APP_ID }}
           private_key: ${{ env.GRAFANA_DELIVERY_BOT_APP_PEM }}
           repositories: "[\"grafana\", \"grafana-enterprise\"]"
-          permissions: "{\"contents\": \"write\", \"pull_requests\": \"write\", \"workflows\":\"write\"}"
+          permissions: "{\"contents\": \"write\", \"pull_requests\": \"write\", \"\
+            workflows\":\"write\"}"
       - run: echo "RELEASE_BRANCH=release-${VERSION}" >> "$GITHUB_ENV"
       - name: Checkout Grafana
         uses: actions/checkout@v4
@@ -193,13 +197,15 @@ jobs:
         run: npx prettier --write CHANGELOG.md
       - name: Commit CHANGELOG.md changes
         if: ${{ inputs.changelog == true || inputs.changelog == 'true' }}
-        run: git add CHANGELOG.md && git commit --allow-empty -m "Update changelog" CHANGELOG.md
+        run: git add CHANGELOG.md && git commit --allow-empty -m "Update 
+          changelog" CHANGELOG.md
       - name: Bump versions
         if: ${{ inputs.bump == true || inputs.bump == 'true' }}
         uses: dagger/dagger-for-github@e47aba410ef9bb9ed81a4d2a97df31061e5e842e
         with:
           verb: run
-          args: go run -C .grafana-main ./pkg/build/actions/bump-version -version="patch"
+          args: go run -C .grafana-main ./pkg/build/actions/bump-version 
+            -version="patch"
 
       - name: make gen-cue
         shell: bash

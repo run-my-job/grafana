@@ -4,7 +4,9 @@ on:
     inputs:
       release_branch:
         type: string
-        description: The release branch to increment (eg providing `release-11.2.3` will result in `release-11.2.3+security-01` being created)
+        description: The release branch to increment (eg providing 
+          `release-11.2.3` will result in `release-11.2.3+security-01` being 
+          created)
         required: true
       security_branch_number:
         type: string
@@ -23,7 +25,9 @@ on:
     inputs:
       release_branch:
         type: string
-        description: The release branch to increment (eg providing `release-11.2.3` will result in `release-11.2.3+security-01` being created)
+        description: The release branch to increment (eg providing 
+          `release-11.2.3` will result in `release-11.2.3+security-01` being 
+          created)
         required: true
       security_branch_number:
         type: string
@@ -41,7 +45,7 @@ permissions:
 
 jobs:
   main:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       branch: ${{ steps.branch.outputs.branch }}
     steps:

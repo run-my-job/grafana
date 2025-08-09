@@ -5,23 +5,31 @@ on:
       version:
         type: string
         required: true
-        description: 'Needs to match, exactly, the name of a milestone. The version to be released please respect: major.minor.patch, major.minor.patch-preview or major.minor.patch-preview<number> format. example: 7.4.3, 7.4.3-preview or 7.4.3-preview1'
+        description: 'Needs to match, exactly, the name of a milestone. The version
+          to be released please respect: major.minor.patch, major.minor.patch-preview
+          or major.minor.patch-preview<number> format. example: 7.4.3, 7.4.3-preview
+          or 7.4.3-preview1'
       dry_run:
         type: boolean
         required: false
         default: false
-        description: When enabled, this workflow will print a preview instead of creating an actual post.
+        description: When enabled, this workflow will print a preview instead of
+          creating an actual post.
   workflow_dispatch:
     inputs:
       version:
         type: string
         required: true
-        description: 'Needs to match, exactly, the name of a milestone. The version to be released please respect: major.minor.patch, major.minor.patch-preview or major.minor.patch-preview<number> format. example: 7.4.3, 7.4.3-preview or 7.4.3-preview1'
+        description: 'Needs to match, exactly, the name of a milestone. The version
+          to be released please respect: major.minor.patch, major.minor.patch-preview
+          or major.minor.patch-preview<number> format. example: 7.4.3, 7.4.3-preview
+          or 7.4.3-preview1'
       dry_run:
         type: boolean
         required: false
         default: false
-        description: When enabled, this workflow will print a preview instead of creating an actual post.
+        description: When enabled, this workflow will print a preview instead of
+          creating an actual post.
 
 permissions:
   contents: read
@@ -29,7 +37,7 @@ permissions:
 
 jobs:
   main:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Get vault secrets"
         id: vault-secrets

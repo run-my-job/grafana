@@ -1,16 +1,6 @@
 name: Integration Tests
 
-on:
-  push:
-    branches:
-      - main
-      - release-*.*.*
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-
+on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
@@ -21,14 +11,11 @@ jobs:
   sqlite:
     strategy:
       matrix:
-        shard: [
-          1/8, 2/8, 3/8, 4/8,
-          5/8, 6/8, 7/8, 8/8,
-        ]
+        shard: [1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8, 8/8]
       fail-fast: false
 
     name: Sqlite (${{ matrix.shard }})
-    runs-on: ubuntu-latest-8-cores
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -53,14 +40,11 @@ jobs:
   mysql:
     strategy:
       matrix:
-        shard: [
-          1/8, 2/8, 3/8, 4/8,
-          5/8, 6/8, 7/8, 8/8,
-        ]
+        shard: [1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8, 8/8]
       fail-fast: false
 
     name: MySQL (${{ matrix.shard }})
-    runs-on: ubuntu-latest-8-cores
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     env:
@@ -74,7 +58,8 @@ jobs:
           MYSQL_DATABASE: grafana_tests
           MYSQL_USER: grafana
           MYSQL_PASSWORD: password
-        options: --health-cmd="mysqladmin ping --silent" --health-interval=10s --health-timeout=5s --health-retries=3
+        options: --health-cmd="mysqladmin ping --silent" --health-interval=10s 
+          --health-timeout=5s --health-retries=3
         ports:
           - 3306:3306
     steps:
@@ -88,7 +73,8 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Setup MySQL devenv
-        run: mysql -h 127.0.0.1 -P 3306 -u root -prootpass < devenv/docker/blocks/mysql_tests/setup.sql
+        run: mysql -h 127.0.0.1 -P 3306 -u root -prootpass < 
+          devenv/docker/blocks/mysql_tests/setup.sql
       - name: Generate Go code
         run: make gen-go
       - name: Run tests
@@ -101,14 +87,11 @@ jobs:
   postgres:
     strategy:
       matrix:
-        shard: [
-          1/8, 2/8, 3/8, 4/8,
-          5/8, 6/8, 7/8, 8/8,
-        ]
+        shard: [1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8, 8/8]
       fail-fast: false
 
     name: Postgres (${{ matrix.shard }})
-    runs-on: ubuntu-latest-8-cores
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     env:
@@ -135,7 +118,8 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Setup Postgres devenv
-        run: psql -p 5432 -h 127.0.0.1 -U grafanatest -d grafanatest -f devenv/docker/blocks/postgres_tests/setup.sql
+        run: psql -p 5432 -h 127.0.0.1 -U grafanatest -d grafanatest -f 
+          devenv/docker/blocks/postgres_tests/setup.sql
       - name: Generate Go code
         run: make gen-go
       - name: Run tests
@@ -160,7 +144,7 @@ jobs:
     if: always()
 
     name: All backend integration tests complete
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Check test suites
         env:

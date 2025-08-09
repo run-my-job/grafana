@@ -1,19 +1,13 @@
 name: "publish-kinds-next"
 
-on:
-  push:
-    branches:
-      - "main"
-    paths:
-      - '**/*.cue'
-  workflow_dispatch:
+on: push
 
 permissions: {}
 
 jobs:
   main:
     if: github.repository == 'grafana/grafana'
-    runs-on: "ubuntu-latest"
+    runs-on: "puzl-ubuntu-latest"
     permissions:
       contents: read # cloning repo
       actions: read # reading .github/workflows/ dir
@@ -50,7 +44,8 @@ jobs:
           private_key: ${{ env.GRAFANA_DELIVERY_BOT_APP_PEM }}
 
       - name: "Clone website-sync Action"
-        run: "git clone --single-branch --no-tags --depth 1 -b master https://grafana-delivery-bot:${{ steps.generate_token.outputs.token }}@github.com/grafana/website-sync ./.github/actions/website-sync"
+        run: "git clone --single-branch --no-tags --depth 1 -b master https://grafana-delivery-bot:${{
+          steps.generate_token.outputs.token }}@github.com/grafana/website-sync ./.github/actions/website-sync"
 
       - name: "Publish to kind registry (next)"
         uses: "./.github/actions/website-sync"
@@ -59,6 +54,7 @@ jobs:
           repository: "grafana/kind-registry"
           branch: "main"
           host: "github.com"
-          github_pat: "grafana-delivery-bot:${{ steps.generate_token.outputs.token }}"
+          github_pat: "grafana-delivery-bot:${{ steps.generate_token.outputs.token
+            }}"
           source_folder: ".github/workflows/scripts/kinds/next"
           target_folder: "grafana/next"

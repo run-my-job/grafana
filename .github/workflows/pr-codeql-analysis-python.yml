@@ -1,7 +1,7 @@
 name: "CodeQL for PR / python"
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   pull_request:
     branches: [main]
     paths:
@@ -13,36 +13,36 @@ permissions:
 jobs:
   analyze:
     name: Analyze
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.repository == 'grafana/grafana'
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
         # We must fetch at least the immediate parents so that if this is
         # a pull request then we can checkout the head.
-        fetch-depth: 2
-        persist-credentials: false
+          fetch-depth: 2
+          persist-credentials: false
 
-    - name: Check for Python files
-      id: check-python
-      run: |
-        if [ -z "$(find . -name '*.py' -type f)" ]; then
-          echo "No Python files found, skipping analysis"
-          echo "skip=true" >> "$GITHUB_OUTPUT"
-        else
-          echo "Python files found, proceeding with analysis"
-          echo "skip=false" >> "$GITHUB_OUTPUT"
-        fi
+      - name: Check for Python files
+        id: check-python
+        run: |
+          if [ -z "$(find . -name '*.py' -type f)" ]; then
+            echo "No Python files found, skipping analysis"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Python files found, proceeding with analysis"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
 
     # Initializes the CodeQL tools for scanning.
-    - name: Initialize CodeQL
-      if: steps.check-python.outputs.skip != 'true'
-      uses: github/codeql-action/init@v3
-      with:
-        languages: "python"
+      - name: Initialize CodeQL
+        if: steps.check-python.outputs.skip != 'true'
+        uses: github/codeql-action/init@v3
+        with:
+          languages: "python"
 
-    - name: Perform CodeQL Analysis
-      if: steps.check-python.outputs.skip != 'true'
-      uses: github/codeql-action/analyze@v3
+      - name: Perform CodeQL Analysis
+        if: steps.check-python.outputs.skip != 'true'
+        uses: github/codeql-action/analyze@v3

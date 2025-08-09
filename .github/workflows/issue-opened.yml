@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   main:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: github.repository == 'grafana/grafana'
     permissions:
       contents: read
@@ -48,7 +48,8 @@ jobs:
 
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
+        uses: 
+          actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5     # v2.0.2
         with:
           app-id: ${{ env.GITHUB_APP_ID }}
           private-key: ${{ env.GITHUB_APP_PRIVATE_KEY }}
@@ -64,8 +65,10 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    if: github.repository == 'grafana/grafana' && github.event.issue.author_association != 'MEMBER' && github.event.issue.author_association != 'OWNER'
-    runs-on: ubuntu-latest
+    if: github.repository == 'grafana/grafana' && 
+      github.event.issue.author_association != 'MEMBER' && 
+      github.event.issue.author_association != 'OWNER'
+    runs-on: puzl-ubuntu-latest
     steps:
 
       - name: "Get vault secrets"
@@ -81,7 +84,8 @@ jobs:
 
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5 # v2.0.2
+        uses: 
+          actions/create-github-app-token@3ff1caaa28b64c9cc276ce0a02e2ff584f3900c5     # v2.0.2
         with:
           app-id: ${{ env.GITHUB_APP_ID }}
           private-key: ${{ env.GITHUB_APP_PRIVATE_KEY }}
@@ -99,21 +103,26 @@ jobs:
           issue_number: ${{ github.event.issue.number }}
           openai_api_key: ${{ env.AUTOTRIAGER_OPENAI_API_KEY }}
           add_labels: true
-          labels_file: ${{ github.workspace }}/.github/workflows/auto-triager/labels.txt
-          types_file: ${{ github.workspace }}/.github/workflows/auto-triager/types.txt
-          prompt_file: ${{ github.workspace }}/.github/workflows/auto-triager/prompt.txt
+          labels_file: ${{ github.workspace 
+            }}/.github/workflows/auto-triager/labels.txt
+          types_file: ${{ github.workspace 
+            }}/.github/workflows/auto-triager/types.txt
+          prompt_file: ${{ github.workspace 
+            }}/.github/workflows/auto-triager/prompt.txt
 
       - name: "Send Slack notification"
         if: ${{ steps.auto_triage.outputs.triage_labels != '' }}
-        uses: slackapi/slack-github-action@37ebaef184d7626c5f204ab8d3baff4262dd30f0 # v1.27.0
+        uses: 
+          slackapi/slack-github-action@37ebaef184d7626c5f204ab8d3baff4262dd30f0     # v1.27.0
         with:
           payload: >
             {
               "icon_emoji": ":robocto:",
               "username": "Auto Triager",
               "type": "mrkdwn",
-              "text": "Auto triager found the following labels: ${{ steps.auto_triage.outputs.triage_labels }} for issue ${{ github.event.issue.html_url }}",
+              "text": "Auto triager found the following labels: ${{ steps.auto_triage.outputs.triage_labels
+            }} for issue ${{ github.event.issue.html_url }}",
               "channel": "#triage-automation-ci"
             }
         env:
-          SLACK_WEBHOOK_URL:  ${{ env.AUTOTRIAGER_SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ env.AUTOTRIAGER_SLACK_WEBHOOK_URL }}

@@ -1,11 +1,6 @@
 name: Shellcheck
 
-on:
-  push:
-    branches:
-      - main
-      - release-*
-  pull_request:
+on: push
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,7 +11,7 @@ permissions: {}
 jobs:
   shellcheck:
     name: Shellcheck scripts
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read # clone the repository
 
@@ -26,4 +21,5 @@ jobs:
         with:
           persist-credentials: false
       - name: Run Shellcheck
-        run: find scripts/ -name '*.sh' -type f -exec shellcheck -e SC1071 -e SC2162 '{}' +
+        run: find scripts/ -name '*.sh' -type f -exec shellcheck -e SC1071 -e 
+          SC2162 '{}' +

@@ -4,10 +4,12 @@ on:
     inputs:
       ownerRepo:
         type: string
-        description: Owner/repo of the repository where the branch is created (e.g. 'grafana/grafana')
+        description: Owner/repo of the repository where the branch is created 
+          (e.g. 'grafana/grafana')
         required: true
       source:
-        description: The release branch to increment (eg providing `release-11.2.3` will result in `release-11.2.4` being created)
+        description: The release branch to increment (eg providing 
+          `release-11.2.3` will result in `release-11.2.4` being created)
         type: string
         required: true
     outputs:
@@ -17,9 +19,11 @@ on:
   workflow_dispatch:
     inputs:
       ownerRepo:
-        description: Owner/repo of the repository where the branch is created (e.g. 'grafana/grafana')
+        description: Owner/repo of the repository where the branch is created 
+          (e.g. 'grafana/grafana')
       source:
-        description: The release branch to increment (eg providing `release-11.2.3` will result in `release-11.2.4` being created)
+        description: The release branch to increment (eg providing 
+          `release-11.2.3` will result in `release-11.2.4` being created)
         type: string
         required: true
 
@@ -29,7 +33,7 @@ permissions:
 
 jobs:
   main:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       branch: ${{ steps.branch.outputs.branch }}
     steps:
@@ -47,7 +51,8 @@ jobs:
           app_id: ${{ vars.DELIVERY_BOT_APP_ID }}
           private_key: ${{ env.GRAFANA_DELIVERY_BOT_APP_PEM }}
           repositories: "[\"grafana\", \"grafana-enterprise\"]"
-          permissions: "{\"contents\": \"write\", \"pull_requests\": \"write\", \"workflows\":\"write\"}"
+          permissions: "{\"contents\": \"write\", \"pull_requests\": \"write\", \"\
+            workflows\":\"write\"}"
       - name: Create release branch
         id: branch
         uses: grafana/grafana-github-actions-go/bump-release@main # zizmor: ignore[unpinned-uses]

@@ -13,7 +13,7 @@ env:
 
 jobs:
   dashboard-new-layouts-e2e:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     continue-on-error: true
     if: github.event.pull_request.draft == false
     steps:

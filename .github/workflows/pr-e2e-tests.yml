@@ -1,12 +1,6 @@
 name: End-to-end tests
 
-on:
-  pull_request:
-  push:
-    branches:
-      - main
-      - release-*.*.*
-
+on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
@@ -16,7 +10,7 @@ permissions: {}
 jobs:
   build-grafana:
     name: Build & Package Grafana
-    runs-on: ubuntu-latest-16-cores
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -29,9 +23,11 @@ jobs:
       - uses: dagger/dagger-for-github@e47aba410ef9bb9ed81a4d2a97df31061e5e842e
         with:
           verb: run
-          args: go -C grafana run ./pkg/build/cmd artifacts -a targz:grafana:linux/amd64 --grafana-dir="${PWD}/grafana" > out.txt
+          args: go -C grafana run ./pkg/build/cmd artifacts -a 
+            targz:grafana:linux/amd64 --grafana-dir="${PWD}/grafana" > out.txt
       - run: mv "$(cat out.txt)" grafana.tar.gz
-      - run: echo "artifact=grafana-e2e-${{github.run_number}}" >> "$GITHUB_OUTPUT"
+      - run: echo "artifact=grafana-e2e-${{github.run_number}}" >> 
+          "$GITHUB_OUTPUT"
         id: artifact
       - uses: actions/upload-artifact@v4
         id: upload
@@ -42,7 +38,7 @@ jobs:
 
   build-e2e-runner:
     name: Build E2E test runner
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -99,7 +95,7 @@ jobs:
             path: e2e/old-arch/panels-suite
             flags: --flags="--env dashboardScene=false"
     name: ${{ matrix.suite }}
-    runs-on: ubuntu-latest-8-cores
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
 
@@ -119,9 +115,8 @@ jobs:
         uses: dagger/dagger-for-github@e47aba410ef9bb9ed81a4d2a97df31061e5e842e
         with:
           verb: run
-          args: go run ./pkg/build/e2e --package=grafana.tar.gz
-            --suite=${{ matrix.path }}
-            ${{ matrix.flags }}
+          args: go run ./pkg/build/e2e --package=grafana.tar.gz --suite=${{ 
+            matrix.path }} ${{ matrix.flags }}
       - name: Set suite name
         id: set-suite-name
         if: success() || failure()
@@ -133,7 +128,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
-          name: ${{ steps.set-suite-name.outputs.suite }}-${{ github.run_number }}
+          name: ${{ steps.set-suite-name.outputs.suite }}-${{ github.run_number 
+            }}
           path: videos
           retention-days: 1
 
@@ -141,7 +137,7 @@ jobs:
     needs:
       - build-grafana
     name: A11y test
-    runs-on: ubuntu-latest-8-cores
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
 
@@ -163,7 +159,8 @@ jobs:
         uses: dagger/dagger-for-github@e47aba410ef9bb9ed81a4d2a97df31061e5e842e
         with:
           verb: run
-          args: go run ./pkg/build/a11y --package=grafana.tar.gz --no-threshold-fail
+          args: go run ./pkg/build/a11y --package=grafana.tar.gz 
+            --no-threshold-fail
 
   # This is the job that is actually required by rulesets.
   # We want to only require one job instead of all the individual tests.
@@ -179,7 +176,7 @@ jobs:
     if: always()
 
     name: All E2E tests complete
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Check test suites
         env:

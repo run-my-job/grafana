@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Needs to match, exactly, the name of a milestone. The version to be released please respect: major.minor.patch, major.minor.patch-preview or major.minor.patch-preview<number> format. example: 7.4.3, 7.4.3-preview or 7.4.3-preview1'
+        description: 'Needs to match, exactly, the name of a milestone. The version
+          to be released please respect: major.minor.patch, major.minor.patch-preview
+          or major.minor.patch-preview<number> format. example: 7.4.3, 7.4.3-preview
+          or 7.4.3-preview1'
         required: true
       push:
         default: true
@@ -18,7 +21,7 @@ permissions:
 
 jobs:
   bump-version:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Grafana
         uses: actions/checkout@v4

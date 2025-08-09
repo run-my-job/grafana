@@ -18,7 +18,8 @@ on:
           - zipkin
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}-${{ inputs.plugin_id }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}-${{ 
+    inputs.plugin_id }}
   cancel-in-progress: true
 
 env:
@@ -36,7 +37,7 @@ jobs:
     env:
       PLUGIN_ID: ${{ inputs.plugin_id }}
     name: Build and publish ${{ inputs.plugin_id }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       type: ${{ steps.get_dir.outputs.dir }}
       has_backend: ${{ steps.check_backend.outputs.has_backend }}
@@ -164,7 +165,7 @@ jobs:
         if: steps.check_backend.outputs.has_backend == 'true'
         shell: bash
         env:
-          VERSION: ${{ steps.build_frontend.outputs.version }}  
+          VERSION: ${{ steps.build_frontend.outputs.version }}
         run: |
           make build-plugin-go PLUGIN_ID="$PLUGIN_ID"
       - name: package
@@ -178,7 +179,7 @@ jobs:
       - name: Check existing release
         env:
           GCOM_TOKEN: ${{ env.PLUGINS_GCOM_TOKEN }}
-          VERSION: ${{ steps.build_frontend.outputs.version }}  
+          VERSION: ${{ steps.build_frontend.outputs.version }}
           GCOM_API: ${{ env.GCOM_API }}
         run: |
           api_res="$(curl -X 'GET' -H "Authorization: Bearer $GCOM_TOKEN" \
@@ -215,7 +216,7 @@ jobs:
         working-directory: ${{ steps.get_dir.outputs.dir }}
         env:
           GCOM_TOKEN: ${{ env.PLUGINS_GCOM_TOKEN }}
-          VERSION: ${{ steps.build_frontend.outputs.version }}  
+          VERSION: ${{ steps.build_frontend.outputs.version }}
           GCP_BUCKET: ${{ env.GCP_BUCKET }}
           OUTPUT_DIR: ${{ steps.get_dir.outputs.dir }}
           GCOM_API: ${{ env.GCOM_API }}

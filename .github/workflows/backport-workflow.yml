@@ -1,7 +1,8 @@
 # Runs the actual backport, after being triggered by the backport-trigger.yml workflow.
 
 name: Backport (workflow)
-run-name: "Backport for ${{ github.event.workflow_run.head_branch }} #${{ github.event.workflow_run.run_number }}"
+run-name: "Backport for ${{ github.event.workflow_run.head_branch }} #${{ github.event.workflow_run.run_number
+  }}"
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] backport-trigger.yml does not run any user code
     workflows: ["Backport (trigger)"]
@@ -13,8 +14,9 @@ permissions: {}
 jobs:
   backport:
     # Only run this job if the triggering workflow was not skipped (and on grafana repo)
-    if: github.repository == 'grafana/grafana' && github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    if: github.repository == 'grafana/grafana' && 
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: puzl-ubuntu-latest
     permissions:
       id-token: write
       actions: read
@@ -46,10 +48,11 @@ jobs:
       - name: Get PR info
         id: pr-info
         env:
-          PR_INFO_FILE: ${{ steps.download-pr-info.outputs.download-path }}/pr_info.json
+          PR_INFO_FILE: ${{ steps.download-pr-info.outputs.download-path 
+            }}/pr_info.json
         # jq-magic to convert the JSON object into a list of key=value pairs for $GITHUB_OUTPUT
-        run:
-          jq -r 'to_entries[] | select(.value | type != "object") | "\(.key)=\(.value)"' "$PR_INFO_FILE" >> "$GITHUB_OUTPUT"
+        run: jq -r 'to_entries[] | select(.value | type != "object") | 
+          "\(.key)=\(.value)"' "$PR_INFO_FILE" >> "$GITHUB_OUTPUT"
 
       - name: Print PR info
         env:
@@ -82,7 +85,8 @@ jobs:
           token: ${{ steps.generate_token.outputs.token }}
           # If triggered by being labelled, only backport that label.
           # Otherwise, the action will backport all labels.
-          pr_label: ${{ steps.pr-info.outputs.action == 'labeled' && steps.pr-info.outputs.label || '' }}
+          pr_label: ${{ steps.pr-info.outputs.action == 'labeled' && 
+            steps.pr-info.outputs.label || '' }}
           pr_number: ${{ steps.pr-info.outputs.pr_number }}
           repo_owner: ${{ github.repository_owner }}
           repo_name: ${{ github.event.repository.name }}
